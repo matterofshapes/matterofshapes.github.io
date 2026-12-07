@@ -11,7 +11,7 @@ Usage:
 favicon paths made relative (publish favicon.ico, favicon.svg and
 apple-touch-icon.png next to it).
 """
-import re,sys
+import json,re,sys
 args=[a for a in sys.argv[1:]]
 art=None
 if '--artifact' in args:
@@ -19,7 +19,7 @@ if '--artifact' in args:
 if not args: sys.exit(__doc__)
 md_path=args[0]; html_path=args[1] if len(args)>1 else 'index.html'
 H=open(html_path,encoding='utf-8').read()
-MEMBERS=eval(re.search(r'MEMBERS=(\[[^\]]*\])',H).group(1))
+MEMBERS=json.loads(re.search(r'MEMBERS=(\[[^\]]*\])',H).group(1))
 BLOB='https://github.com/matterofshapes/repository/blob/main/'
 LABEL={'journal':'Published','preprint':'Preprint'}
 EMPTY={'','—','-','–'}
