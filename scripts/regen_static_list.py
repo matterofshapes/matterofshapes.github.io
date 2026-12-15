@@ -65,7 +65,7 @@ items=[p for p in items if p['k']!='prepreprint']
 ys=sorted({p['y'] for p in items},reverse=True)
 out=[]
 for i,y in enumerate(ys):
-    lis=[item(p,LABEL[k]) for k in ('preprint','journal') for p in items if p['y']==y and p['k']==k]
+    lis=[item(p,LABEL[k]) for k in ('journal','preprint') for p in items if p['y']==y and p['k']==k]
     n=len(lis)
     out.append('<details class="yr"'+(' open' if i<2 else '')+'><summary><h3>'+str(y)+'</h3><span class="yr-n">'+str(n)+(' work' if n==1 else ' works')+'</span><span class="yr-t" aria-hidden="true"></span></summary><ol class="publist">\n'+'\n'.join(lis)+'\n</ol></details>')
 new='\n'.join(out)
